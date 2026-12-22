@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17243b">
+<title>منصتي</title>
+<style>
+:root{--navy:#17243b;--navy2:#22334e;--gold:#c8a96b;--gold2:#e6d3a8;--ivory:#f5f2eb;--ink:#202b3d;--muted:#7b8492;--line:#e8e3d9;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--ivory);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(135deg,#17243b,#263a59);color:white;padding:25px max(18px,calc((100% - 1120px)/2)) 30px;text-align:center}
+.top{display:flex;justify-content:center;align-items:center;gap:12px}.brand{display:flex;align-items:center;justify-content:center;font-size:27px;font-weight:800;letter-spacing:.2px}
+.hero{margin-top:20px}.hero h1{font-size:clamp(23px,4vw,34px);margin:0;color:#f2e6cb}
+.wrap{max-width:1120px;margin:auto;padding:22px 18px 50px}
+.searchrow{display:flex;gap:10px;margin-top:-1px;margin-bottom:20px}
+.search{flex:1;position:relative}.search input{width:100%;padding:14px 44px 14px 14px;border:1px solid var(--line);border-radius:13px;background:white;font-size:14px;outline:none}.search:before{content:"⌕";position:absolute;right:16px;top:8px;font-size:25px;color:var(--muted)}
+button{font-family:inherit;cursor:pointer;border:0;border-radius:12px;padding:12px 16px;font-weight:700;font-size:13px;transition:.15s}
+.primary{background:var(--gold);color:#17243b}.primary:hover{background:#d8bd88}.secondary{background:#e9edf3;color:#263a59}.danger{background:#fbe9e7;color:#a33d36}.ghost{background:white;border:1px solid var(--line);color:var(--ink)}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 13px}.sectionhead h2{font-size:18px;margin:0}.crumb{font-size:13px;color:var(--muted);margin:8px 0 14px}.crumb span{cursor:pointer;color:#8a6d3c}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.folder,.file{background:white;border:1px solid var(--line);border-radius:15px;padding:15px;min-width:0}.folder{cursor:pointer;display:flex;align-items:center;gap:12px;text-align:right}.folder:hover{border-color:var(--gold);transform:translateY(-1px)}.foldericon{font-size:29px;color:#b38c4b}.foldername{font-weight:700;overflow-wrap:anywhere}.foldermeta{font-size:11px;color:var(--muted);margin-top:5px}
+.file{display:flex;flex-direction:column;gap:10px}.filetop{display:flex;align-items:center;gap:11px}
+.thumb{width:100%;height:145px;border-radius:11px;background:#eef1f5;object-fit:cover;display:block;cursor:zoom-in}
+.thumbwrap{position:relative;overflow:hidden;border-radius:11px;background:#eef1f5}
+.playmark{position:absolute;inset:0;display:grid;place-items:center;color:white;font-size:42px;text-shadow:0 2px 12px #000;pointer-events:none}
+.previewback{position:fixed;inset:0;background:#080d17ed;display:none;align-items:center;justify-content:center;padding:16px;z-index:30}
+.previewback.show{display:flex}.previewbox{width:min(1100px,100%);max-height:94vh;display:flex;flex-direction:column;gap:10px;align-items:center}
+.previewhead{width:100%;display:flex;align-items:center;justify-content:space-between;color:white;gap:12px}
+.previewmedia{max-width:100%;max-height:82vh;object-fit:contain;border-radius:10px;background:#000}
+.previewclose{background:#fff;color:#17243b;padding:9px 14px}.fileicon{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:#eef1f5;display:grid;place-items:center;font-size:20px}.filetitle{font-size:13px;font-weight:700;overflow-wrap:anywhere}.filemeta{font-size:11px;color:var(--muted);margin-top:4px}.fileactions{display:flex;gap:6px;flex-wrap:wrap}.fileactions button{padding:8px 10px;font-size:11px}
+.empty{background:white;border:1px dashed #d5cbb8;border-radius:15px;padding:32px 15px;text-align:center;color:var(--muted);grid-column:1/-1}.empty b{display:block;color:var(--ink);margin-bottom:7px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap}
+.note{margin-top:24px;background:#fff8e9;border:1px solid #ead9b7;border-radius:13px;padding:13px 15px;color:#725c35;font-size:12px;line-height:1.8}
+.modalback{position:fixed;inset:0;background:#10182799;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modalback.show{display:flex}.modal{background:white;border-radius:18px;padding:22px;width:min(440px,100%);box-shadow:0 20px 60px #0003}.modal h3{margin:0 0 15px}.modal input{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;margin:8px 0 15px;font:inherit}.modalbuttons{display:flex;gap:8px;justify-content:flex-start}.fileinput{display:none}
+footer{text-align:center;color:#9399a3;font-size:11px;padding:20px}
+@media(max-width:520px){header{padding:20px 17px 26px}.brand{font-size:23px}.wrap{padding:18px 13px 35px}.searchrow{flex-wrap:wrap}.search{flex-basis:100%}.searchrow>.primary{width:100%}.grid{grid-template-columns:1fr}.toolbar button{flex:1}.sectionhead{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand">منصتي</div></div>
+ <div class="hero"><h1>أرشيفك.. في مكان واحد</h1></div>
+</header>
+<main class="wrap">
+ <div class="searchrow"><div class="search"><input id="search" placeholder="ابحث عن مجلد أو ملف..." autocomplete="off"></div><button class="primary" id="newFolder">＋ إنشاء مجلد</button></div>
+ <div class="sectionhead"><h2 id="currentTitle">مجلداتي</h2><div class="toolbar"><button class="secondary" id="uploadBtn">＋ رفع ملفات</button><button class="ghost" id="homeBtn">⌂ الرئيسية</button></div></div>
+ <div class="crumb" id="breadcrumb">الرئيسية</div>
+ <div class="grid" id="items"></div>
+ <input class="fileinput" id="filePicker" type="file" multiple accept="image/*,video/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv">
+ <div class="note"><b>تنبيه بخصوص هذه النسخة الأولية:</b> الملفات تُحفظ حالياً على هذا الجهاز والمتصفح فقط كتجربة أولى. لم يتم ربط الموقع بالتخزين السحابي بعد؛ لذلك لا تعتبر هذه النسخة أرشيفاً دائماً ولا تحذف بيانات المتصفح. في المرحلة التالية نربطه بـ Firebase حتى تتمكن من الوصول إلى ملفاتك من أجهزتك.</div>
+</main>
+<footer>منصتي © <span id="year"></span></footer>
+<div class="previewback" id="preview"><div class="previewbox"><div class="previewhead"><strong id="previewName"></strong><button class="previewclose" id="previewClose">إغلاق ✕</button></div><div id="previewContent"></div></div></div>
+<div class="modalback" id="modal"><div class="modal"><h3 id="modalTitle">إنشاء مجلد جديد</h3><input id="folderName" maxlength="80" placeholder="اكتب اسم المجلد"><div class="modalbuttons"><button class="primary" id="saveFolder">حفظ</button><button class="ghost" id="cancelModal">إلغاء</button></div></div></div>
+<script>
+const DB='minasati_local_v1', STORE='entries';
+let db, current=null, entries=[];
+const $=id=>document.getElementById(id);
+function openDB(){return new Promise((resolve,reject)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:'id'});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function all(){return new Promise((resolve,reject)=>{let r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function put(v){return new Promise((resolve,reject)=>{let r=db.transaction(STORE,'readwrite').objectStore(STORE).put(v);r.onsuccess=resolve;r.onerror=()=>reject(r.error)})}
+function del(id){return new Promise((resolve,reject)=>{let r=db.transaction(STORE,'readwrite').objectStore(STORE).delete(id);r.onsuccess=resolve;r.onerror=()=>reject(r.error)})}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+function children(parent){return entries.filter(x=>x.parent===parent)}
+function fmt(n){return n<1024? n+' B':n<1048576?(n/1024).toFixed(1)+' KB':n<1073741824?(n/1048576).toFixed(1)+' MB':(n/1073741824).toFixed(2)+' GB'}
+function icon(f){let t=f.type||'',n=f.name.toLowerCase();if(t.startsWith('image/'))return '🖼️';if(t.startsWith('video/'))return '🎬';if(t.includes('pdf')||n.endsWith('.pdf'))return '📕';if(/word|officedocument.word/.test(t)||/\.(doc|docx)$/.test(n))return '📘';if(/sheet|excel/.test(t)||/\.(xls|xlsx|csv)$/.test(n))return '📗';return '📄'}
+function path(){let a=[],p=current;while(p){let x=entries.find(e=>e.id===p);if(!x)break;a.unshift(x);p=x.parent}return a}
+function render(){
+ const p=path();$('currentTitle').textContent=p.length?p[p.length-1].name:'مجلداتي';
+ $('breadcrumb').innerHTML='<span data-home>الرئيسية</span>'+p.map(x=>'　›　<span data-id="'+x.id+'">'+esc(x.name)+'</span>').join('');
+ $('breadcrumb').querySelector('[data-home]').onclick=()=>{current=null;render()};
+ $('breadcrumb').querySelectorAll('[data-id]').forEach(el=>el.onclick=()=>{current=el.dataset.id;render()});
+ const q=$('search').value.trim().toLowerCase();
+ let list=children(current).filter(x=>!q||x.name.toLowerCase().includes(q));
+ if(q&&current===null)list=entries.filter(x=>x.name.toLowerCase().includes(q));
+ list.sort((a,b)=>a.kind===b.kind?a.name.localeCompare(b.name,'ar'):a.kind==='folder'?-1:1);
+ const box=$('items');box.innerHTML='';
+ if(!list.length){box.innerHTML='<div class="empty"><b>'+(q?'لا توجد نتائج مطابقة':'هذا المجلد فارغ حالياً')+'</b>'+(q?'جرّب كلمة بحث أخرى.':'أنشئ مجلداً أو ارفع أول ملف للبدء.')+'</div>';return}
+ list.forEach(x=>{
+  const el=document.createElement('div');
+  if(x.kind==='folder'){
+   el.className='folder';el.innerHTML='<div class="foldericon">📁</div><div style="min-width:0;flex:1"><div class="foldername">'+esc(x.name)+'</div><div class="foldermeta">'+countInside(x.id)+' عنصر</div></div><div>⋯</div>';
+   el.onclick=()=>{current=x.id;render()};el.oncontextmenu=e=>{e.preventDefault();folderMenu(x)};box.appendChild(el);
+  }else{
+   el.className='file';
+   const visual = (x.type||'').startsWith('image/') || (x.type||'').startsWith('video/');
+   let thumbUrl = visual ? URL.createObjectURL(x.thumbnail || x.blob) : '';
+   el.innerHTML=(visual?'<div class="thumbwrap"><img class="thumb" src="'+thumbUrl+'" alt=""><span class="playmark" style="display:'+(x.type||'').startsWith('video/')?'grid':'none'+'">▶</span></div>':'')+
+    '<div class="filetop"><div class="fileicon">'+icon(x)+'</div><div style="min-width:0"><div class="filetitle">'+esc(x.name)+'</div><div class="filemeta">'+fmt(x.size)+' · '+new Date(x.created).toLocaleDateString('ar-IQ')+'</div></div></div><div class="fileactions"><button class="secondary" data-open>'+(visual?'عرض':'فتح')+'</button><button class="ghost" data-download>تنزيل</button><button class="ghost" data-rename>تسمية</button><button class="danger" data-delete>حذف</button></div>';
+   if(visual)el.querySelector('.thumb').onclick=()=>openPreview(x);
+   el.querySelector('[data-open]').onclick=()=>visual?openPreview(x):openFile(x);el.querySelector('[data-download]').onclick=()=>downloadFile(x);el.querySelector('[data-rename]').onclick=()=>rename(x);el.querySelector('[data-delete]').onclick=()=>removeEntry(x);box.appendChild(el);
+  }
+ });
+}
+function countInside(id){return entries.filter(x=>x.parent===id).length}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showModal(title,value=''){ $('modalTitle').textContent=title;$('folderName').value=value;$('modal').classList.add('show');$('folderName').focus()}
+function hideModal(){$('modal').classList.remove('show')}
+$('newFolder').onclick=()=>showModal('إنشاء مجلد جديد');
+$('cancelModal').onclick=hideModal;
+$('saveFolder').onclick=async()=>{let name=$('folderName').value.trim();if(!name)return alert('اكتب اسم المجلد أولاً.');await put({id:uid(),kind:'folder',name,parent:current,created:Date.now()});hideModal();await refresh()};
+$('folderName').onkeydown=e=>{if(e.key==='Enter')$('saveFolder').click()};
+$('uploadBtn').onclick=()=>$('filePicker').click();
+$('filePicker').onchange=async e=>{for(const f of e.target.files){let thumbnail=null;if(f.type.startsWith('image/'))thumbnail=await makeImageThumb(f);else if(f.type.startsWith('video/'))thumbnail=await makeVideoThumb(f);await put({id:uid(),kind:'file',name:f.name,type:f.type,size:f.size,blob:f,thumbnail,parent:current,created:Date.now()})}e.target.value='';await refresh()};
+$('search').oninput=render;$('homeBtn').onclick=()=>{current=null;$('search').value='';render()};
+async function refresh(){entries=await all();render()}
+async function makeImageThumb(file){
+ try{const bmp=await createImageBitmap(file);const c=document.createElement('canvas');const scale=Math.min(480/bmp.width,320/bmp.height,1);c.width=Math.max(1,Math.round(bmp.width*scale));c.height=Math.max(1,Math.round(bmp.height*scale));c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);bmp.close();return await new Promise(r=>c.toBlob(r,'image/jpeg',.78))}catch(e){return null}
+}
+async function makeVideoThumb(file){
+ const url=URL.createObjectURL(file);
+ try{return await new Promise(resolve=>{const v=document.createElement('video');v.preload='metadata';v.muted=true;v.playsInline=true;v.src=url;let done=false;const finish=async blob=>{if(done)return;done=true;URL.revokeObjectURL(url);resolve(blob)};v.onloadedmetadata=()=>{try{v.currentTime=Math.min(.5,Math.max(0,v.duration/4))}catch(e){finish(null)}};v.onseeked=()=>{try{const c=document.createElement('canvas');const scale=Math.min(480/v.videoWidth,320/v.videoHeight,1);c.width=Math.max(1,Math.round(v.videoWidth*scale));c.height=Math.max(1,Math.round(v.videoHeight*scale));c.getContext('2d').drawImage(v,0,0,c.width,c.height);c.toBlob(b=>finish(b),'image/jpeg',.78)}catch(e){finish(null)}};v.onerror=()=>finish(null);setTimeout(()=>finish(null),8000)})}catch(e){URL.revokeObjectURL(url);return null}
+}
+function openPreview(x){
+ const area=$('previewContent');area.innerHTML='';$('previewName').textContent=x.name;
+ const url=URL.createObjectURL(x.blob);let media;
+ if((x.type||'').startsWith('video/')){media=document.createElement('video');media.controls=true;media.autoplay=true;media.playsInline=true}
+ else{media=document.createElement('img');media.alt=x.name}
+ media.src=url;media.className='previewmedia';area.appendChild(media);
+ $('preview').classList.add('show');
+ const close=()=>{try{media.pause&&media.pause()}catch(e){}URL.revokeObjectURL(url);area.innerHTML='';$('preview').classList.remove('show');$('previewClose').onclick=null};
+ $('previewClose').onclick=close;
+ $('preview').onclick=e=>{if(e.target===$('preview'))close()};
+}
+function openFile(x){let url=URL.createObjectURL(x.blob);let w=window.open(url,'_blank');if(!w){downloadFile(x);alert('إذا لم يفتح الملف، تم تجهيز خيار التنزيل بدلاً من ذلك.')}setTimeout(()=>URL.revokeObjectURL(url),60000)}
+function downloadFile(x){let url=URL.createObjectURL(x.blob),a=document.createElement('a');a.href=url;a.download=x.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)}
+async function rename(x){let n=prompt('اكتب الاسم الجديد:',x.name);if(n&&n.trim()){x.name=n.trim();await put(x);await refresh()}}
+async function removeEntry(x){if(!confirm('هل تريد حذف "'+x.name+'"؟'))return;if(x.kind==='folder'){let ids=[x.id],changed=true;while(changed){changed=false;entries.forEach(e=>{if(ids.includes(e.parent)&&!ids.includes(e.id)){ids.push(e.id);changed=true}})}for(const id of ids)await del(id)}else await del(x.id);await refresh()}
+function folderMenu(x){let choice=prompt('اكتب 1 لإعادة تسمية المجلد، أو 2 لحذفه:');if(choice==='1')rename(x);if(choice==='2')removeEntry(x)}
+$('year').textContent=new Date().getFullYear();
+(async()=>{try{db=await openDB();await refresh()}catch(e){$('items').innerHTML='<div class="empty">تعذر تشغيل التخزين المحلي في هذا المتصفح.</div>'}})();
+</script>
+</body>
+</html>
